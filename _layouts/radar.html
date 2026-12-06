@@ -4,8 +4,8 @@ layout: default
 
 {%- assign date_format = site.theme_config.date_format | default: "%Y-%m-%d" -%}
 
-<p class="site-logo site-logo--small"><a href="{{ '/radar/' | relative_url }}"><span class="accent">~/</span>radar</a></p>
-
+{% include back_link.html %}
+{% include site_nav.html %}
 <h1>{{ page.title }}</h1>
 <p class="post-date">{{ page.date | date: date_format }}</p>
 

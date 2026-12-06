@@ -1,0 +1,12 @@
+{%- comment -%}
+  하위 페이지용 상단 메뉴. 현재 페이지가 속한 메뉴(page.url이 메뉴 url로 시작)를 강조하고 나머지는 눌러서 이동한다.
+{%- endcomment -%}
+<nav class="site-nav">
+  {%- for item in site.data.menu -%}
+    {%- if item.url -%}
+      {%- assign prefix = item.url | append: "/" -%}
+      {%- assign here = page.url | append: "/" -%}
+    <a href="{{ item.url | relative_url }}" title="{{ item.title }}"{% if here contains prefix %} class="active"{% endif %}>[{{ item.nav | default: item.title }}]</a>
+    {%- endif -%}
+  {%- endfor %}
+</nav>
