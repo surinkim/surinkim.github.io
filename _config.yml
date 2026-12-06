@@ -51,7 +51,7 @@ theme_config:
   date_format: "%Y-%m-%d"
   show_description: false
 
-# 주간 레이더: 메뉴(/radar)에서 보며, 홈 목록·피드·sitemap에는 나오지 않는다
+# 주간 레이더: 메뉴(/radar)에서 보며, 홈 목록·피드·sitemap에 함께 나온다
 collections:
   radar:
     output: true
@@ -69,4 +69,3 @@ defaults:
     values:
       layout: radar
       comments: false
-      noindex: true

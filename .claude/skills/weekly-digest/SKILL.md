@@ -7,7 +7,7 @@ allowed-tools: Bash Read Write Edit Grep Glob WebFetch AskUserQuestion
 
 # 주간 다이제스트 생성
 
-블로그 주인이 혼자 읽는 주간 레이더를 만든다. 공개 목록·RSS·sitemap에 나오지 않는 컬렉션(`_radar/`)에 쓰고, 메뉴의 "레이더"(`https://corecode.pe.kr/radar/`)에서 본다.
+블로그 주인이 혼자 읽는 주간 레이더를 만든다. 홈 목록·RSS·sitemap에도 함께 나오는 컬렉션(`_radar/`)에 쓰고, 메뉴의 "레이더"(`https://corecode.pe.kr/radar/`)에서 본다.
 
 2026w47부터 바뀐 점: 테크 뉴스·도서·이번 주 pick 이미지를 뺐고(뉴스는 다른 일일 브리핑으로 받는다), 엔지니어링 섹션의 그림은 사용자가 요청할 때만 그린다. 2026w46까지의 `normal/_posts/*weekly-dev-links*` 글은 그대로 두되 메뉴에서는 숨겼다.
 
@@ -167,7 +167,7 @@ date: {종료일}
 (운영 섹션과 같은 형식)
 ```
 
-- `layout: radar`, `noindex: true`, `comments: false`는 `_config.yml` 기본값으로 붙으니 front matter에 쓰지 않는다. `categories`·`tags`도 쓰지 않는다.
+- `layout: radar`, `comments: false`는 `_config.yml` 기본값으로 붙으니 front matter에 쓰지 않는다. `categories`·`tags`도 쓰지 않는다.
 - 그림을 요청받으면 해당 항목 아래에 붙인다.
 
   ```markdown

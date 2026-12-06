@@ -18,7 +18,7 @@ layout: default
 
 {% for item in site.data.menu %}
   {%- if item.home and item.post_list -%}
-{% include post_list.html category=item.post_list.category exclude_tag=item.post_list.exclude_tag limit=item.post_list.limit %}
+{% include post_list.html category=item.post_list.category exclude_tag=item.post_list.exclude_tag limit=item.post_list.limit with_radar=item.post_list.with_radar %}
   {%- endif -%}
 {% endfor %}
 

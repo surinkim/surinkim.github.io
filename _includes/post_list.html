@@ -1,5 +1,6 @@
 {%- comment -%}
   글 목록. tag 또는 category로 거르고 exclude_tag가 붙은 글은 뺀 뒤, 연도가 바뀌는 곳에 연도 구분줄을 넣는다.
+  with_radar=true면 레이더 글도 날짜순으로 섞는다.
   compact=true면 첫 연도 구분줄을 생략한다 (홈의 최근 글처럼 짧은 목록용).
 {%- endcomment -%}
 {%- if include.tag -%}
@@ -8,6 +9,9 @@
   {%- assign posts = site.categories[include.category] -%}
 {%- else -%}
   {%- assign posts = site.posts -%}
+{%- endif -%}
+{%- if include.with_radar -%}
+  {%- assign posts = posts | concat: site.radar | sort: "date" | reverse -%}
 {%- endif -%}
 {%- assign limit = include.limit | default: 9999 -%}
 {%- assign prev_year = nil -%}

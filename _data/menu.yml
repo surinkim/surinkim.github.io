@@ -6,6 +6,7 @@
   post_list:
     category: normal
     exclude_tag: weekly
+    with_radar: true
 
 - title: "레이더"
   nav: "radar"
