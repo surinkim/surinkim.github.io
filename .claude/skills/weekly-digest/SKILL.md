@@ -1,13 +1,13 @@
 ---
 name: weekly-digest
-description: 숨김 주간 레이더(/pekr/)를 생성한다. Indie Radar(1인 개발·마이크로 SaaS·게임), 운영 사례 & 강좌(모니터링·운영), AI 엔지니어링 & 강좌(Anthropic·OpenAI 등 AI 블로그와 강좌) 3개 섹션의 후보를 수집하고 선정·한국어 요약해 _radar/ 마크다운으로 작성.
+description: 주간 레이더(/radar/)를 생성한다. Indie Radar(1인 개발·마이크로 SaaS·게임), 운영 사례 & 강좌(모니터링·운영), AI 엔지니어링 & 강좌(Anthropic·OpenAI 등 AI 블로그와 강좌) 3개 섹션의 후보를 수집하고 선정·한국어 요약해 _radar/ 마크다운으로 작성.
 disable-model-invocation: false
 allowed-tools: Bash Read Write Edit Grep Glob WebFetch AskUserQuestion
 ---
 
 # 주간 다이제스트 생성
 
-블로그 주인이 혼자 읽는 주간 레이더를 만든다. 공개 목록·RSS·sitemap에 나오지 않는 숨김 컬렉션(`_radar/`)에 쓰고, `https://corecode.pe.kr/pekr/`에서만 본다.
+블로그 주인이 혼자 읽는 주간 레이더를 만든다. 공개 목록·RSS·sitemap에 나오지 않는 컬렉션(`_radar/`)에 쓰고, 메뉴의 "레이더"(`https://corecode.pe.kr/radar/`)에서 본다.
 
 2026w47부터 바뀐 점: 테크 뉴스·도서·이번 주 pick 이미지를 뺐고(뉴스는 다른 일일 브리핑으로 받는다), 엔지니어링 섹션의 그림은 사용자가 요청할 때만 그린다. 2026w46까지의 `normal/_posts/*weekly-dev-links*` 글은 그대로 두되 메뉴에서는 숨겼다.
 
@@ -121,7 +121,7 @@ bash jobs/run_weekly_radar.sh --from {시작일} --to {종료일} --sections new
 
 ## 4단계: 포스트 작성
 
-파일 경로는 `_radar/{종료일}-{YYYY}w{WW}.md`다. 결과 URL은 `/pekr/{종료일}-{YYYY}w{WW}/`이고, 목록은 `/pekr/`에 자동으로 나온다. 주차는 종료일 기준 ISO 주차를 쓴다(`date -j -f %Y-%m-%d {종료일} +%V`). 같은 파일이 이미 있으면 덮어쓰기 전에 사용자에게 확인한다.
+파일 경로는 `_radar/{종료일}-{YYYY}w{WW}.md`다. 결과 URL은 `/radar/{종료일}-{YYYY}w{WW}/`이고, 목록은 `/radar/`에 자동으로 나온다. 주차는 종료일 기준 ISO 주차를 쓴다(`date -j -f %Y-%m-%d {종료일} +%V`). 같은 파일이 이미 있으면 덮어쓰기 전에 사용자에게 확인한다.
 
 ### 형식
 
@@ -215,7 +215,7 @@ grep -n '💬' $f                                 # 출력 없어야 정상
 awk '/^### /{next} {print}' $f | grep -oE '\*\*[^*]+\*\*'   # 본문 볼드 없어야 정상
 ```
 
-로컬에서 렌더링을 확인한다. 사용자가 보통 `jekyll serve .`를 4000번 포트로 띄워 두므로 `http://localhost:4000/pekr/{종료일}-{YYYY}w{WW}/`와 목록 `http://localhost:4000/pekr/`를 연다. 브라우저 캐시 때문에 예전 CSS나 이미지가 보이면 `?v=숫자`를 붙여 다시 연다. 직접 빌드할 때는 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`를 꼭 붙인다. 없으면 SCSS 변환이 `Invalid US-ASCII character`로 실패한다.
+로컬에서 렌더링을 확인한다. 사용자가 보통 `jekyll serve .`를 4000번 포트로 띄워 두므로 `http://localhost:4000/radar/{종료일}-{YYYY}w{WW}/`와 목록 `http://localhost:4000/radar/`를 연다. 브라우저 캐시 때문에 예전 CSS나 이미지가 보이면 `?v=숫자`를 붙여 다시 연다. 직접 빌드할 때는 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`를 꼭 붙인다. 없으면 SCSS 변환이 `Invalid US-ASCII character`로 실패한다.
 
 ## 5단계: VS Code로 작업 폴더 열기
 
@@ -229,5 +229,5 @@ code /Users/kimhyunukkim/work/surinkim.github.io
 - 생성된 파일 경로
 - 수집 통계와 실패하거나 빈 소스
 - 섹션별 선정 항목 (제목만 짧게)
-- 볼 주소: `https://corecode.pe.kr/pekr/`
+- 볼 주소: `https://corecode.pe.kr/radar/`
 - 커밋 & 푸시 여부를 묻는다

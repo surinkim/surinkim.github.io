@@ -51,11 +51,11 @@ theme_config:
   date_format: "%Y-%m-%d"
   show_description: false
 
-# 숨김 주간 레이더: 목록·피드·sitemap에 나오지 않고 /pekr/ 주소로만 본다
+# 주간 레이더: 메뉴(/radar)에서 보며, 홈 목록·피드·sitemap에는 나오지 않는다
 collections:
   radar:
     output: true
-    permalink: /pekr/:name/
+    permalink: /radar/:name/
 
 defaults:
   - scope:
